@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Paletas</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>🎨 Generador de Paletas</h1>
+
+    <div id="palleteContainer"></div>
+
+    <div class="controls">
+      <input type="number" id="colorCount" min="2" max="12" value="5">
+      <button onclick="generateRandomPalette()">Paleta Random + Armonía</button>
+      
+      <input type="text" id="colorInput" placeholder="#ff0000 o red">
+      <button onclick="generateFromInput()">Generar desde color</button>
+      
+      <button onclick="saveCurrentPalette()">Guardar paleta</button>
+    </div>
+
+    <h2>Paletas guardadas</h2>
+    <div id="savedPalettes"></div>
+  </main>
+</body>
+</html>

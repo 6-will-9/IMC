@@ -1,0 +1,31 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    padding-top: 0.3125rem;
+    font-family: calibri;
+}
+p{
+    text-align: center;
+    color: #00c7fe;
+    font-weight: bold;
+}
+
+/* --- Responsive solo para estructura/layout --- */
+
+/* Móviles pequeños (0 - 480px) */
+@media (max-width: 480px) {
+p{ font-size: clamp(0.875rem, 2vw, 1.125rem); }
+}
+
+/* Móviles medianos (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+p{ font-size: clamp(0.875rem, 2vw, 1.125rem); }
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+p{ font-size: clamp(0.875rem, 2vw, 1.125rem); }
+}

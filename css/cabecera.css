@@ -1,0 +1,197 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    padding-top: 20px;
+    background-color: #00c7fe;
+    font-family: calibri;
+}
+h1{
+    text-align: center;
+    color: #021519;
+}
+nav{
+    padding-top: 20px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center; /* Centra los elementos */
+    gap: 15px; /* Espacio */
+    flex-wrap: wrap;
+}
+a{
+    background: #021519;
+    color: #effcf2;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-weight: bold; /* Negrita */
+    text-decoration: none;
+    cursor: pointer;
+}
+a:hover{
+    background: #effcf2;
+    color: #021519;
+    text-decoration: none;
+    box-shadow: 0 4px 9px rgba(0,0,0,0.9); 
+}
+a:active{
+    transform: scale(0.98);
+}
+.logo-1-2{
+    position: relative; 
+    display: flex;
+}
+.logo-1{
+    position: absolute;
+    left: 4rem; 
+    width: 120px;
+    height: 120px;
+}
+.logo-2{
+    position: absolute;
+    right: 4rem; 
+    width: 120px;
+    height: 120px;
+}
+
+/* --- Responsive solo para estructura/layout --- */
+
+/* Móviles pequeños (0 - 480px) */
+@media (max-width: 480px) {
+body{ padding-top: 10px;}
+h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+nav { 
+    padding-top: 30px;
+    font-size: clamp(0.875rem, 3vw, 1.25rem);
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Espacio */
+    flex-wrap: wrap;
+}
+a{
+    background: #021519;
+    color: #effcf2;
+    padding: 5px 4px;
+    border-radius: 6px;
+    font-weight: bold; /* Negrita */
+    text-decoration: none;
+    cursor: pointer;
+}
+a:hover{
+    background: #effcf2;
+    color: #021519;
+    text-decoration: none;
+    box-shadow: 0 4px 9px rgba(0,0,0,0.9); 
+}
+a:active{ transform: scale(0.98); }
+.logo-1-2{
+    position: relative; 
+    display: flex;
+}
+.logo-1{
+    position: absolute;
+    left: 0.2rem; 
+    width: 60px;
+    height: 60px;
+}
+.logo-2{
+    position: absolute;
+    right: 0.2rem; 
+    width: 60px;
+    height: 60px;
+}
+}
+
+/* Móviles medianos (681px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+body{ padding-top: 15px;}
+h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+nav { 
+    padding-top: 30px;
+    font-size: clamp(0.875rem, 3vw, 1.25rem);
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Espacio */
+    flex-wrap: wrap;
+}
+a{
+    background: #021519;
+    color: #effcf2;
+    padding: 8px 7px;
+    border-radius: 10px;
+    font-weight: bold; /* Negrita */
+    text-decoration: none;
+    cursor: pointer;
+}
+a:hover{
+    background: #effcf2;
+    color: #021519;
+    text-decoration: none;
+    box-shadow: 0 4px 9px rgba(0,0,0,0.9); 
+}
+a:active{ transform: scale(0.98); }
+.logo-1-2{
+    position: relative; 
+    display: flex;
+}
+.logo-1{
+    position: absolute;
+    left: 1rem; 
+    width: 80px;
+    height: 80px;
+}
+.logo-2{
+    position: absolute;
+    right: 1rem; 
+    width: 80px;
+    height: 80px;
+}
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+body{ padding-top: 15px;}
+h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+nav { 
+    padding-top: 20px;
+    font-size: clamp(0.875rem, 3vw, 1.25rem);
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Espacio */
+    flex-wrap: wrap;
+}
+a{
+    background: #021519;
+    color: #effcf2;
+    padding: 8px 7px;
+    border-radius: 10px;
+    font-weight: bold; /* Negrita */
+    text-decoration: none;
+    cursor: pointer;
+}
+a:hover{
+    background: #effcf2;
+    color: #021519;
+    text-decoration: none;
+    box-shadow: 0 4px 9px rgba(0,0,0,0.9); 
+}
+a:active{ transform: scale(0.98); }
+.logo-1-2{
+    position: relative; 
+    display: flex;
+}
+.logo-1{
+    position: absolute;
+    left: 2rem; 
+    width: 100px;
+    height: 100px;
+}
+.logo-2{
+    position: absolute;
+    right: 2rem; 
+    width: 100px;
+    height: 100px;
+}    
+}
+

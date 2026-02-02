@@ -1,0 +1,63 @@
+/* Reset general: elimina márgenes y paddings por defecto */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* asegura que el padding no aumente el ancho total */
+}
+
+/* Estilos base del documento */
+body{
+    font-family: calibri; /* tipografía principal */
+}
+
+/* Elementos generales */
+iframe{
+    border: none; /* elimina borde de iframes */
+}
+
+div{
+    text-align: center; /* centra el contenido dentro del div */
+    margin-bottom: 20px; /* espacio externo entre bloques, más limpio que padding-bottom */
+}
+
+.logo-1{ /* puedes añadir estilos específicos a tu logo aquí */ }
+
+h1{
+    color: #007c9d;
+    font-size: clamp(1.5rem, 5vw, 3rem);   /* escala automático: móvil → laptop */
+}
+
+h3{
+    color: #fd3540;
+    font-size: clamp(1rem, 3vw, 1.8rem);   /* escala automático */
+}
+
+p{
+    color: #8ddbdd;
+    font-size: clamp(0.875rem, 2vw, 1.125rem); /* escala automático */
+}
+
+/* --- Responsive solo para estructura/layout --- */
+
+/* Móviles pequeños (0 - 480px) */
+@media (max-width: 480px) {
+  body { 
+    padding: 10px; /* aire global en pantallas muy pequeñas */
+  }
+}
+
+/* Tablets y móviles grandes (481px - 1024px) */
+@media (max-width: 1024px) {
+  body { 
+    padding: 20px; /* aire moderado en pantallas medianas */
+  }
+}
+
+/* Escritorios grandes (1025px en adelante) */
+@media (min-width: 1025px) {
+  body {
+    padding: 40px; /* aire amplio en pantallas grandes */
+    max-width: 1200px; /* limita el ancho para que no se vea demasiado extendido */
+    margin: auto; /* centra el contenido en pantallas grandes */
+  }
+}

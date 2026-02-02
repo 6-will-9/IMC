@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="../ico/logo-IMC.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC — Niñez</title>
+    <link rel="stylesheet" href="../css/niños.css">
+</head>
+<body>
+    <header>
+        <iframe src="../pagina/cabecera.html" loading="lazy" width="100%" height="150px" ></iframe>
+    </header>
+        <div class="contenedor">
+            <div class="calculadora-title">
+                <h2>Calculadora de IMC</h2>
+                <p>para Infantes (1 - 5 años)</p>
+            </div>
+                <form>
+                    <div class="cajas">
+                        <div class="caja-1">
+                            <h3>Ingrese los datos del Paciente</h3>
+                            <label for="nombres">Nombres:</label>
+                            <input type="text" id="nombres" placeholder="Ej: Naomi" required>
+                            <label for="apellido-paterno">Apellido Paterno:</label>
+                            <input type="text" id="apellido-paterno" placeholder="Ej: Condori" required>
+                            <label for="apellido-materno">Apellido Materno:</label>
+                            <input type="text" id="apellido-materno" placeholder="Ej: Quispe" required>
+                        </div>
+                        <div class="caja-2">
+                            <h3>Ingrese los datos<br>Antropométricos<br>del Paciente</h3>
+                            <label for="edad">Edad (años):</label>
+                            <input type="number" id="edad" placeholder="Ej: (1-5)" min="1" max="5" required>
+                            <label for="peso">Peso (kg):</label>
+                            <input type="number" id="peso" placeholder="Ej: 11" required>
+                            <label for="talla">Talla (cm):</label>
+                            <input type="number" id="talla" placeholder="Ej: 80" required>
+                            <label for="sexo">Sexo:</label>
+                            <select id="sexo" required>
+                                <option value="masculino">Niño</option>
+                                <option value="femenino">Niña</option>
+                            </select>
+                            <label for="cintura">Circunferencia<br>Abdominal (cm):</label>
+                            <input type="number" id="cintura" placeholder="Opcional(sospecra)">
+                            <div class="boton-calcular">
+                                <button type="button" class="boton1" id="btnCalcular">Calcular</button>
+                                <button type="reset" class="boton2">Limpiar</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <input type="checkbox" id="modal-toggle" class="modal-checkbox" style="display: none;">
+    
+    <div class="modal-overlay">
+        <div class="modal-color-sexo">
+            <span class="cerrar-modal" id="cerrar-modal">&times;</span>
+            <h3 class="titulo-modal-1">Resultados:</h3>
+            <div id="resultado"></div>
+            <div class="grafico-container">
+                <div class="grafico" id="grafico-menor">
+                    <div class="rango bajo-peso">Bajo peso<br>(desnutrición)</div>
+                    <div class="rango peso-bajo">Peso bajo<br>(riesgo moderado)</div>
+                    <div class="rango peso-saludable">Peso saludable<br>(normal)</div>
+                    <div class="rango sobrepeso">Sobrepeso</div>
+                    <div class="rango obesidad">Obesidad</div>
+                </div>
+            </div>
+            <div id="orientacion-rangos"></div>
+            <div id="recomendaciones"></div>
+        </div>
+    </div>
+    <br>
+
+    <script src="../js/ver-tabla.js "></script>
+    <script src="../js/niños.js"></script>
+</body>
+</html>
+

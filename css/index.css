@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: calibri;
+    background-color: #021519;
+}
+iframe{
+    border: none; 
+}
+div{
+    text-align: center;
+}
+h3{
+    color: #fe0000;
+}
+h4{
+    color: #ffff00;    
+}
+p{
+    color: #3cb043;
+}
+.atencion-avisos {
+    color: #FFA500; /* Color naranja para destacar */
+    font-weight: bold;
+    margin-top: 0.625rem;
+}
+.logo-3 {
+  width: 12.5rem;
+  height: auto;
+  padding-top: 1.875rem;
+  padding-bottom: 1.6rem;
+}
+
+/* --- Responsive solo para estructura/layout --- */
+/* Móviles pequeños (0 - 480px) */
+@media (max-width: 480px) {
+  body{ 
+  
+}
+  h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+  h3{ font-size: clamp(1rem, 3vw, 1.8rem); }
+  h4{ font-size: clamp(0.9rem, 2.5vw, 1.25rem); }
+  p{ font-size: clamp(0.875rem, 2vw, 1.125rem);  }
+.logo-3 {
+  width: 6.25rem;
+}
+}
+
+/* Móviles medianos (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body{ 
+  
+}
+  h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+  h3{ font-size: clamp(1rem, 3vw, 1.8rem); }
+  h4{ font-size: clamp(0.9rem, 2.5vw, 1.25rem); }
+  p{ font-size: clamp(0.875rem, 2vw, 1.125rem);  }
+.logo-3 {
+  width: 9.375rem;
+}
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  body{ 
+  
+}
+  h1{ font-size: clamp(1.5rem, 5vw, 3rem); }
+  h3{ font-size: clamp(1rem, 3vw, 1.8rem); }
+  h4{ font-size: clamp(0.9rem, 2.5vw, 1.25rem); }
+  p{ font-size: clamp(0.875rem, 2vw, 1.125rem);  }
+.logo-3 {
+  width: 12.5rem;
+}
+}

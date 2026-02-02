@@ -1,0 +1,497 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    transition: background-color 0.3s ease;
+    background-color: #021519;
+    font-family: Calibri;
+}
+
+iframe {
+    border: none; 
+}
+body.masculino {
+    background: #011a5a; /* Azul claro */
+}
+body.femenino {
+    background: #590946; /* Rosa claro */
+}
+
+.contenedor {
+    position: relative;
+    width: 100%;
+}
+.calculadora-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.calculadora-title h2 {
+    color: #c8f737;
+}
+.calculadora-title p {
+    color: #c8f737;
+}
+h3 {
+    color: #c8f737;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.cajas {
+    display: flex;
+    justify-content: center;
+    gap: 6.25rem;
+    width: 100%;
+}
+.caja-1 {
+    background: #1c2a11;
+    border: 5px solid #c8f737;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    height: fit-content;
+    box-shadow: 3px 4px 12px rgba(200, 247, 55, 0.9);
+    transition: box-shadow 0.3s;
+}
+.caja-2 {
+    background: #1c2a11;
+    border: 5px solid #c8f737;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    height: fit-content;
+    box-shadow: 3px 4px 12px rgba(200, 247, 55, 0.9);
+    transition: box-shadow 0.3s;
+}
+.caja-1:hover {
+    box-shadow: 5px 8px 20px rgba(1, 20, 24, 0.9);
+}
+.caja-2:hover {
+    box-shadow: 5px 8px 20px rgba(1, 20, 24, 0.9);
+}
+.caja-1 label,
+.caja-2 label {
+    font-size: 1rem;
+    color: #c8f737;
+    display: block;
+    margin-top: 0.7rem;
+}
+.caja-1 input,
+.caja-1 select,
+.caja-2 input,
+.caja-2 select {
+    width: 100%;
+    padding: 0.4rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #c8f737;
+    background: #f9f9f9;
+    color: #1c2a11;
+    outline: none;
+    transition: box-shadow 0.15s, border-color 0.15s, background 0.15s;
+    box-sizing: border-box;
+}
+.caja-1 input::placeholder,
+.caja-2 input::placeholder {
+    color: #cfcfcf;
+}
+.caja-1 input:focus,
+.caja-1 select:focus,
+.caja-2 input:focus,
+.caja-2 select:focus {
+    border-color: #c8f33d;
+    box-shadow: 0 0 0 3px rgba(200, 243, 61, 0.80);
+    background: #e6f7ff;
+}
+.boton-calcular {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+.boton1 {
+    background: #c8f33d;
+    color: #1c2a11;
+}
+.boton1:hover {
+    background: #1c2a11;
+    color: #c8f33d;
+    outline: 2px solid #c8f33d;
+}
+.boton1:active {
+    transform: scale(0.98);
+}
+.boton2 {
+    background: #fe0000;
+    color: #1c2a11;
+}
+.boton2:hover {
+    background: #1c2a11;
+    color: #fe0000;
+    outline: 2px solid #fe0000;
+}
+.boton2:active {
+    transform: scale(0.98);
+}
+.boton1,
+.boton2 {
+    padding: 0.5rem 0.4rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 2000;
+}
+.modal-checkbox:checked ~ .modal-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-color-sexo {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    background: #e6f7ff;
+    border: 10px solid #0099cc;
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 900px;
+    width: 92%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 2001;
+}
+.modal-checkbox:checked ~ .modal-overlay .modal-color-sexo {
+    opacity: 1;
+    transform: scale(1);
+}
+.modal-color-sexo.masculino {
+    background: #e6f7ff;
+    border-color: #0099cc;
+}
+.modal-color-sexo.femenino {
+    background: #ffebf5;
+    border-color: #cc007a;
+}
+.modal-color-sexo.masculino #resultado {
+    background: rgba(200, 230, 255, 0.9);
+    border: 2px solid #0099cc;
+}
+.modal-color-sexo.femenino #resultado {
+    background: rgba(255, 220, 240, 0.9);
+    border: 2px solid #cc007a;
+}
+.cerrar-modal {
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #021519;
+    cursor: pointer;
+    z-index: 2002;
+}
+.cerrar-modal:hover {
+    color: #fb3745;
+    font-weight: bold;
+}
+.titulo-modal-1 {
+    color: #1c2a11;
+    font-weight: bold;
+    text-align: left;
+}
+#resultado {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    font-weight: bold;
+    text-align: left;
+    line-height: 1.5;
+    color: black;/*texto resultado modal*/
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+#resultado strong {
+    font-weight: bold;
+    color: #fe2b00;
+}
+.imc-bajo-peso {
+    color: #cc0000;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.imc-peso-bajo {
+    color: #ff3300;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.imc-peso-saludable {
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.imc-sobrepeso {
+    color: #ffcc00;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.imc-obecidad {
+    color: #ff9933;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.grafico-container {
+    margin-top: 1rem;
+}
+.grafico {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;               
+    margin-top: 2rem;
+}
+
+.rango {
+    display: flex;
+    height: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    flex: 0.5;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.6rem;
+    text-align: center;
+    transition: all 0.3s;
+    color: whitesmoke;
+}
+.bajo-peso {
+    background: #cc0000;
+    color: #1c2a11;
+}
+.peso-bajo {
+    background: #ff3300;
+    color: #1c2a11;
+}
+.peso-saludable {
+    background: #4caf50;
+    color: #1c2a11;
+}
+.sobrepeso {
+    background: #ffcc00;
+    color: #1c2a11;
+}
+.obesidad {
+    background: #ff9933;
+    color: #1c2a11;
+}
+
+/* Efecto pulsante para el rango activo */
+#grafico-menor .rango.activo {
+   height: 4rem; 
+    flex: 0.5;
+    animation: pulse 1.5s infinite;
+    color: whitesmoke;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    text-shadow: 5px 5px 10px #1f003e, -1px -1px 5px #1f003e; /* Agrega borde negro alrededor del texto */
+}
+/* Animación de pulso */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+#orientacion-rangos {
+    color: whitesmoke;
+    margin-top: 1.5rem;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    background: #1c2a11;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+#orientacion-rangos h3 {
+    color: #c8f737;
+    text-align: left;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+#orientacion-rangos p {
+    color: #c6f739;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+#orientacion-rangos ul {
+    padding-left: 1.5rem;
+}
+#orientacion-rangos li {
+    color: #83d4e9;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+}
+#orientacion-rangos strong {
+    color: #fb3745;
+    font-weight: bold;
+}
+
+#recomendaciones {
+    color: whitesmoke;
+    margin-top: 1.5rem;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    background: #1c2a11;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+#recomendaciones h3 {
+    color: #c8f737;
+    text-align: left;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+#recomendaciones p {
+    color: #c6f739;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+#recomendaciones ul {
+    padding-left: 1.5rem;
+}
+#recomendaciones li {
+    color: #83d4e9;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+}
+#recomendaciones strong {
+    color: #fb3745;
+    font-weight: bold;
+}
+/* Cambiar el color de los puntos (•) de la lista */
+#recomendaciones ul li::marker,
+#orientacion-rangos ul li::marker {
+  color: #c6f739;
+}
+
+/*RESPONSIVE PARA DIFERENTES DISPOSITIVOS*/
+
+/* Móviles pequeños (0 - 480px) */
+@media (max-width: 480px) {
+    .calculadora-title h2 {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+    .calculadora-title p,
+    .caja label,
+    .caja input,
+    .caja select,
+    #resultado,
+    #orientacion-rangos,
+    #recomendaciones {
+        font-size: clamp(0.875rem, 2vw, 1.125rem);
+    }
+    .cajas {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .caja {
+        max-width: 100%;
+        min-width: 100%;
+    }
+    .boton {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    .modal-color-sexo {
+        width: 98%;
+        max-width: 98%;
+        padding: 1rem;
+    }
+    .grafico {
+        flex-direction: column;
+    }
+    .rango {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    #orientacion-rangos h3,
+    #recomendaciones h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Móviles medianos (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .calculadora-title h2 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+    .calculadora-title p,
+    .caja label,
+    .caja input,
+    .caja select,
+    #resultado,
+    #orientacion-rangos,
+    #recomendaciones {
+        font-size: clamp(0.875rem, 2vw, 1.125rem);
+    }
+    .cajas {
+        gap: 1.5rem;
+    }
+    .caja {
+        max-width: 48%;
+        min-width: 48%;
+    }
+    .boton {
+        max-width: 120px;
+    }
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .calculadora-title h2 {
+        font-size: clamp(1.75rem, 3vw, 2rem);
+    }
+    .calculadora-title p,
+    .caja label,
+    .caja input,
+    .caja select,
+    #resultado,
+    #orientacion-rangos,
+    #recomendaciones {
+        font-size: clamp(0.875rem, 2vw, 1.125rem);
+    }
+    .cajas {
+        gap: 2rem;
+    }
+    .caja {
+        max-width: 45%;
+        min-width: 45%;
+    }
+}
